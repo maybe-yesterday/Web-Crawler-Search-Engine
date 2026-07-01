@@ -1,47 +1,22 @@
+package com.crawlerengine;
+
 /*
  * Starting: cd engine
- * Build: mvn clean install
- * Run: mvn exec:java -Dexec.mainClass="com.crawlerengine.App"
+ * Run: mvn exec:java
+ * API: http://localhost:8080
+ * Frontend: cd ../frontend && npm run dev
  */
+public class App {
+    public static void main(String[] args) throws Exception {
+        int port = 8080;
+        if (args.length > 0) {
+            port = Integer.parseInt(args[0]);
+        }
 
- package com.crawlerengine;
-
- import java.util.*;
- 
- public class App {
-     public static void main(String[] args) {
-         WebCrawler crawler = new WebCrawler("https://courses.cs.washington.edu/courses/cse123/24au/");
-         crawler.crawl(1, "https://courses.cs.washington.edu/courses/cse123/24au/"); // Start the crawling process
- 
-         Scanner scanner = new Scanner(System.in);
-         String query;
- 
-         // Continuously accept search queries until the user types "quit"
-         while (true) {
-             System.out.print("Enter a search query (or type 'quit' to exit): ");
-             query = scanner.nextLine();
- 
-             if ("quit".equalsIgnoreCase(query)) {
-                 break; // Exit the loop if the user types "quit"
-             }
- 
-             List<String> searchResults = crawler.search(query);
-             System.out.println("\nSearch results for \"" + query + "\":");
-             if (searchResults.isEmpty()) {
-                 System.out.println("No results found.");
-             } else {
-                int cnt = 10;
-                 for (String url : searchResults) {
-                     System.out.println(url);
-                     cnt--;
-                     if (cnt<=0) break;
-                 }
-             }
-         }
- 
-         scanner.close(); // Close the scanner when done
-         System.out.println("Exiting the search engine. Goodbye!");
-     }
- }
- 
-
+        CrawlerServer server = new CrawlerServer();
+        server.start(port);
+        System.out.println("Crawler search API running at http://localhost:" + port);
+        System.out.println("Start the React frontend from ../frontend with npm run dev.");
+        System.out.println("Press Ctrl+C to stop.");
+    }
+}

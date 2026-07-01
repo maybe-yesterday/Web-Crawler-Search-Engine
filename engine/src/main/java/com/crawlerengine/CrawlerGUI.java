@@ -80,7 +80,7 @@ public class CrawlerGUI extends JFrame {
                 int y = e.getY();
                 try {
                     // Get the clicked text position
-                    int pos = resultArea.viewToModel2D(new Point(x, y));
+                    int pos = resultArea.viewToModel(new Point(x, y));
                     String url = getLinkAtPosition(pos);
                     if (url != null) {
                         Desktop.getDesktop().browse(new URI(url)); // Open link in browser
